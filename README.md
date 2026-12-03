@@ -45,7 +45,8 @@ An ingest key can't read and a read key can't send. Without a key the viewer, `/
 ### Implementation Details
 
 - **Services:** coding.sh (on the Railway domain) and Postgres 17 on Railway's private network. The app keeps nothing on its own disk, so it has no volume.
-- **Image:** the upstream release image `ghcr.io/jackulau/coding.sh:0.1.8`, unmodified, plus one entrypoint script. Upstream's `:latest` moves with every release, so updates come as tested version bumps.
+- **Image:** the upstream release image `ghcr.io/jackulau/coding.sh:0.1.8` plus one entrypoint script. Upstream's `:latest` moves with every release, so updates come as tested version bumps.
+- **Sign-in form fix:** in 0.1.8 the viewer's key form is refused with 403 "forbidden origin" in every browser (its page sends no referrer, so the browser posts it with `Origin: null`). The image accepts that one case when the browser marks the post as same-site, and still refuses cross-site posts.
 - **Keys:** generated at deploy time and kept in the service's variables. Upstream's own fallback, keys made on the first start and printed once in the logs, would change on every redeploy without a volume.
 - **Never open:** the server refuses to start without an ingest key and a read key (or a login), and the template refuses `CODING_SH_INSECURE`, which would let anyone send and read.
 - **Never crash-looping on a variable:** with a missing, short or reused key, a store that isn't Postgres, or a setting serve refuses at start (a wrong database password, a bad key list, a bad number), the service shows a page saying what to fix instead of restarting over and over. The deploy logs say the same.

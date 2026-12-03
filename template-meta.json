@@ -3,5 +3,6 @@
   "short_name": "coding sh",
   "description": "Self-hosted observability and evals for Claude Code, Codex and AI agents",
   "category": "AI/ML",
-  "image": "https://raw.githubusercontent.com/two-workspaces/coding-sh/main/icon.svg"
+  "image": "https://raw.githubusercontent.com/two-workspaces/coding-sh/main/icon.svg",
+  "id": "14028a7b-0e0c-40e5-9eb6-467ab23d2527"
 }
