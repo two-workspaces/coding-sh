@@ -1,0 +1,118 @@
+{
+ "services": {
+  "f9727d27-8f8f-4d27-a800-e0d00d162f40": {
+   "icon": "https://raw.githubusercontent.com/two-workspaces/coding-sh/main/icon.svg",
+   "name": "coding.sh",
+   "deploy": {
+    "startCommand": null,
+    "healthcheckPath": "/healthz",
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+   },
+   "source": {
+    "repo": "https://github.com/two-workspaces/coding-sh",
+    "rootDirectory": null
+   },
+   "variables": {
+    "PORT": {
+     "defaultValue": "4318",
+     "description": "Port serve listens on; the Railway domain points here. Leave it at 4318.",
+     "isOptional": false
+    },
+    "CODING_SH_INGEST_KEY": {
+     "defaultValue": "csh_ik_${{secret(43, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_\")}}",
+     "description": "Generated ingest key. Give it to each machine or app that sends sessions: coding.sh init --remote https://<domain> --key <this key>. It can send, not read.",
+     "isOptional": false
+    },
+    "CODING_SH_READ_KEY": {
+     "defaultValue": "csh_rk_${{secret(43, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_\")}}",
+     "description": "Generated read key. Paste it on the viewer's sign-in form (or open https://<domain>/?t=<this key>). It opens the viewer, the API and /metrics.",
+     "isOptional": false
+    },
+    "CODING_SH_STORE_URL": {
+     "defaultValue": "postgres://${{Postgres.POSTGRES_USER}}:${{Postgres.POSTGRES_PASSWORD}}@${{Postgres.RAILWAY_PRIVATE_DOMAIN}}:5432/${{Postgres.POSTGRES_DB}}",
+     "description": "Postgres over the private network. Sessions, blobs and eval data all live there. Leave as is.",
+     "isOptional": false
+    },
+    "CODING_SH_TRUST_PROXY": {
+     "defaultValue": "1",
+     "description": "Railway's edge terminates HTTPS; this makes serve send HSTS and a Secure sign-in cookie. Leave it on.",
+     "isOptional": false
+    },
+    "CODING_SH_RETENTION_DAYS": {
+     "defaultValue": "",
+     "description": "Optional: delete sessions older than this many days, checked hourly. Empty keeps everything.",
+     "isOptional": true
+    },
+    "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+     "defaultValue": "30",
+     "description": "Time for serve to flush its ingest queue (up to 25 s) before a redeploy stops it.",
+     "isOptional": false
+    },
+    "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+     "defaultValue": "600",
+     "description": "The first deploy waits for Postgres to start; give it time.",
+     "isOptional": false
+    }
+   },
+   "networking": {
+    "serviceDomains": {
+     "<hasDomain>:4318": {
+      "port": 4318
+     }
+    },
+    "tcpProxies": {}
+   },
+   "volumeMounts": {}
+  },
+  "ed4afb25-c889-4be7-bb8b-64f248050c60": {
+   "icon": "https://devicons.railway.app/i/postgresql.svg",
+   "name": "Postgres",
+   "deploy": {
+    "startCommand": null,
+    "healthcheckPath": null,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+   },
+   "source": {
+    "image": "postgres:17.12-alpine"
+   },
+   "variables": {
+    "POSTGRES_DB": {
+     "defaultValue": "coding",
+     "description": "Database name",
+     "isOptional": false
+    },
+    "POSTGRES_USER": {
+     "defaultValue": "coding",
+     "description": "Database user",
+     "isOptional": false
+    },
+    "POSTGRES_PASSWORD": {
+     "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+     "description": "Generated database password",
+     "isOptional": false
+    },
+    "PGDATA": {
+     "defaultValue": "/var/lib/postgresql/data/pgdata",
+     "description": "Data subdirectory, which keeps Postgres happy on Railway volumes",
+     "isOptional": false
+    },
+    "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+     "defaultValue": "60",
+     "description": "Time for Postgres to shut down cleanly on redeploy",
+     "isOptional": false
+    }
+   },
+   "networking": {
+    "serviceDomains": {},
+    "tcpProxies": {}
+   },
+   "volumeMounts": {
+    "c551d0cf-73d2-4348-8d6f-6a6b70dd4a96": {
+     "mountPath": "/var/lib/postgresql/data"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "coding.sh",
+  "short_name": "coding sh",
+  "description": "Self-hosted observability and evals for Claude Code, Codex and AI agents",
+  "category": "AI/ML",
+  "image": "https://raw.githubusercontent.com/two-workspaces/coding-sh/main/icon.svg"
+}
