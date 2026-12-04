@@ -2,7 +2,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/coding-sh?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=coding-sh)
 
-coding.sh is open-source observability and evals for AI coding agents: Claude Code, Codex, OpenCode, Cursor, Gemini CLI and others, plus your own apps that call OpenAI, Anthropic or any OpenTelemetry-instrumented model. Every session lands in one viewer with its prompts, tool calls, tokens, cost, duration and test results, and the same server keeps datasets and experiment runs. This template runs `coding.sh serve` 0.1.8 on Railway, the shared team server, with Postgres and keys generated for you.
+[coding.sh](https://github.com/jackulau/coding.sh) is open-source observability and evals for AI coding agents: Claude Code, Codex, OpenCode, Cursor, Gemini CLI and others, plus your own apps that call OpenAI, Anthropic or any OpenTelemetry-instrumented model. Every session lands in one viewer with its prompts, tool calls, tokens, cost, duration and test results, and the same server keeps datasets and experiment runs. This template runs `coding.sh serve` 0.1.8 on Railway, the shared team server, with Postgres and keys generated for you.
 
 This is a community template, not made or supported by the coding.sh author.
 
